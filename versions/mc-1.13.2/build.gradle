@@ -1,0 +1,6 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.16.1'
+    id 'legacy-looming' version '1.16.1'
+}
+
+apply from: '../../gradle/version-project.gradle'

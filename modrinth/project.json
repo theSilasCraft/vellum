@@ -1,7 +1,7 @@
 {
   "title": "Vellum",
   "slug": "vellum-field-guide",
-  "description": "A collector's field guide for Minecraft 1.21.11: every item you ever hold is written into a parchment ledger, sorted into ten chapters, and kept forever.",
+  "description": "A collector's field guide for Minecraft 1.9.4-1.21.11 on Fabric and Legacy Fabric: every item you ever hold is written into a parchment ledger, sorted into ten chapters, and kept forever.",
   "body_file": "body.md",
   "categories": ["adventure", "utility"],
   "additional_categories": [],

@@ -1,0 +1,107 @@
+// Shared build logic for one Minecraft version under versions/mc-<version>.
+// The version's build.gradle applies the Loom plugins and then applies this script.
+
+def vellumRoot = file("../..").canonicalFile
+def mc = project.property("mc_version").toString()
+def platform = project.property("platform_dir").toString()
+def modVersion = project.property("mod_version").toString()
+def fullVersion = "${modVersion}+${mc}"
+def javaRelease = project.property("java_version").toString().toInteger()
+def mappingsType = project.property("mappings_type").toString()
+def loaderVersion = project.property("loader_version").toString()
+def loaderFloor = project.property("loader_floor").toString()
+def apiKind = project.findProperty("api_kind")?.toString() ?: "none"
+
+version = fullVersion
+group = "dev.vellum"
+
+base {
+    archivesName = "vellum"
+}
+
+repositories {
+    maven { url = uri("https://maven.legacyfabric.net") }
+    maven { url = uri("https://maven.fabricmc.net/") }
+    mavenCentral()
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ["${vellumRoot}/src/shared/java", "${vellumRoot}/versions/${platform}/java"]
+        }
+        resources {
+            srcDirs = ["${vellumRoot}/src/main/resources"]
+            if (file("${vellumRoot}/versions/${platform}/resources").isDirectory()) {
+                srcDir("${vellumRoot}/versions/${platform}/resources")
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    if (mappingsType == "mojmap") {
+        mappings loom.officialMojangMappings()
+    } else if (mappingsType == "yarn") {
+        mappings "net.fabricmc:yarn:${project.property("yarn_mappings")}:v2"
+    } else if (mappingsType == "legacy_yarn") {
+        mappings legacy.yarn(mc, project.property("yarn_build").toString())
+    } else {
+        throw new GradleException("Unknown mappings_type: ${mappingsType}")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${loaderVersion}"
+    if (apiKind == "fabric") {
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${project.property("fabric_api_version")}"
+    } else if (apiKind == "legacy-fabric") {
+        modImplementation "net.legacyfabric.legacy-fabric-api:legacy-fabric-api:${project.property("legacy_fabric_api_version")}"
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = javaRelease
+    options.encoding = "UTF-8"
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+def apiDepends = ""
+if (apiKind == "fabric") {
+    apiDepends = '    "fabric-api": "*",\n'
+} else if (apiKind == "legacy-fabric") {
+    apiDepends = '    "legacy-fabric-api": "*",\n'
+}
+def mixinsField = ""
+if (project.hasProperty("mixins_json") && project.property("mixins_json").toString().trim()) {
+    mixinsField = ',\n  "mixins": ' + project.property("mixins_json").toString().trim()
+}
+
+processResources {
+    inputs.properties(
+            version: fullVersion,
+            loader_version: loaderFloor,
+            minecraft_range: mc,
+            java_version: javaRelease,
+            api_depends: apiDepends,
+            mixins_field: mixinsField
+    )
+    exclude "fabric.mod.json"
+    from("${vellumRoot}/gradle/version-fabric.mod.json") {
+        rename { "fabric.mod.json" }
+        expand(
+                version: fullVersion,
+                loader_version: loaderFloor,
+                minecraft_range: mc,
+                java_version: javaRelease,
+                api_depends: apiDepends,
+                mixins_field: mixinsField
+        )
+    }
+}
+
+jar {
+    from("${vellumRoot}/LICENSE") { rename { "${it}_vellum" } }
+    from("${vellumRoot}/LICENSE_OFL.txt")
+}

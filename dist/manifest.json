@@ -1,9 +1,528 @@
 [
   {
+    "jar": "vellum-1.0.0+1.9.4.jar",
+    "version": "1.0.0+1.9.4",
+    "minecraft": "1.9.4",
+    "loader": "legacy-fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "legacy-fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.10.2.jar",
+    "version": "1.0.0+1.10.2",
+    "minecraft": "1.10.2",
+    "loader": "legacy-fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "legacy-fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.11.2.jar",
+    "version": "1.0.0+1.11.2",
+    "minecraft": "1.11.2",
+    "loader": "legacy-fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "legacy-fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.12.2.jar",
+    "version": "1.0.0+1.12.2",
+    "minecraft": "1.12.2",
+    "loader": "legacy-fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "legacy-fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.13.2.jar",
+    "version": "1.0.0+1.13.2",
+    "minecraft": "1.13.2",
+    "loader": "legacy-fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": []
+  },
+  {
+    "jar": "vellum-1.0.0+1.14.jar",
+    "version": "1.0.0+1.14",
+    "minecraft": "1.14",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.14.1.jar",
+    "version": "1.0.0+1.14.1",
+    "minecraft": "1.14.1",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.14.2.jar",
+    "version": "1.0.0+1.14.2",
+    "minecraft": "1.14.2",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.14.3.jar",
+    "version": "1.0.0+1.14.3",
+    "minecraft": "1.14.3",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.14.4.jar",
+    "version": "1.0.0+1.14.4",
+    "minecraft": "1.14.4",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.15.jar",
+    "version": "1.0.0+1.15",
+    "minecraft": "1.15",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.15.1.jar",
+    "version": "1.0.0+1.15.1",
+    "minecraft": "1.15.1",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.15.2.jar",
+    "version": "1.0.0+1.15.2",
+    "minecraft": "1.15.2",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.16.jar",
+    "version": "1.0.0+1.16",
+    "minecraft": "1.16",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.16.1.jar",
+    "version": "1.0.0+1.16.1",
+    "minecraft": "1.16.1",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.16.2.jar",
+    "version": "1.0.0+1.16.2",
+    "minecraft": "1.16.2",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.16.3.jar",
+    "version": "1.0.0+1.16.3",
+    "minecraft": "1.16.3",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.16.4.jar",
+    "version": "1.0.0+1.16.4",
+    "minecraft": "1.16.4",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.16.5.jar",
+    "version": "1.0.0+1.16.5",
+    "minecraft": "1.16.5",
+    "loader": "fabric",
+    "java": ">=8",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.17.jar",
+    "version": "1.0.0+1.17",
+    "minecraft": "1.17",
+    "loader": "fabric",
+    "java": ">=16",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.17.1.jar",
+    "version": "1.0.0+1.17.1",
+    "minecraft": "1.17.1",
+    "loader": "fabric",
+    "java": ">=16",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.18.jar",
+    "version": "1.0.0+1.18",
+    "minecraft": "1.18",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.18.1.jar",
+    "version": "1.0.0+1.18.1",
+    "minecraft": "1.18.1",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.18.2.jar",
+    "version": "1.0.0+1.18.2",
+    "minecraft": "1.18.2",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.19.jar",
+    "version": "1.0.0+1.19",
+    "minecraft": "1.19",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.19.1.jar",
+    "version": "1.0.0+1.19.1",
+    "minecraft": "1.19.1",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.19.2.jar",
+    "version": "1.0.0+1.19.2",
+    "minecraft": "1.19.2",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.19.3.jar",
+    "version": "1.0.0+1.19.3",
+    "minecraft": "1.19.3",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.19.4.jar",
+    "version": "1.0.0+1.19.4",
+    "minecraft": "1.19.4",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.20.jar",
+    "version": "1.0.0+1.20",
+    "minecraft": "1.20",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.20.1.jar",
+    "version": "1.0.0+1.20.1",
+    "minecraft": "1.20.1",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.20.2.jar",
+    "version": "1.0.0+1.20.2",
+    "minecraft": "1.20.2",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.20.3.jar",
+    "version": "1.0.0+1.20.3",
+    "minecraft": "1.20.3",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.20.4.jar",
+    "version": "1.0.0+1.20.4",
+    "minecraft": "1.20.4",
+    "loader": "fabric",
+    "java": ">=17",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.20.5.jar",
+    "version": "1.0.0+1.20.5",
+    "minecraft": "1.20.5",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.20.6.jar",
+    "version": "1.0.0+1.20.6",
+    "minecraft": "1.20.6",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.jar",
+    "version": "1.0.0+1.21",
+    "minecraft": "1.21",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.1.jar",
+    "version": "1.0.0+1.21.1",
+    "minecraft": "1.21.1",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.2.jar",
+    "version": "1.0.0+1.21.2",
+    "minecraft": "1.21.2",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.3.jar",
+    "version": "1.0.0+1.21.3",
+    "minecraft": "1.21.3",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.4.jar",
+    "version": "1.0.0+1.21.4",
+    "minecraft": "1.21.4",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.5.jar",
+    "version": "1.0.0+1.21.5",
+    "minecraft": "1.21.5",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.6.jar",
+    "version": "1.0.0+1.21.6",
+    "minecraft": "1.21.6",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.7.jar",
+    "version": "1.0.0+1.21.7",
+    "minecraft": "1.21.7",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.8.jar",
+    "version": "1.0.0+1.21.8",
+    "minecraft": "1.21.8",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.9.jar",
+    "version": "1.0.0+1.21.9",
+    "minecraft": "1.21.9",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
+    "jar": "vellum-1.0.0+1.21.10.jar",
+    "version": "1.0.0+1.21.10",
+    "minecraft": "1.21.10",
+    "loader": "fabric",
+    "java": ">=21",
+    "fabricloader": ">=0.16.0",
+    "dependencies": [
+      "fabric-api"
+    ]
+  },
+  {
     "jar": "vellum-1.0.0.jar",
     "version": "1.0.0",
-    "minecraft": "~1.21.11",
+    "minecraft": "1.21.11",
+    "loader": "fabric",
     "java": ">=21",
-    "fabricloader": ">=0.19.5"
+    "fabricloader": ">=0.19.5",
+    "dependencies": [
+      "fabric-api"
+    ]
   }
 ]

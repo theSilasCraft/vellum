@@ -25,10 +25,18 @@ The classifier is unit tested, because a mistake there would be visible and wron
 
 ## Architecture
 
-Vellum targets one Minecraft version, so the shared book logic lives in `src/shared/java` and the
-1.21.11 game-facing layer lives in `versions/platform-12111/java`. The platform supplies the
-canvas, screen, font loading, sounds, HUD, command registration and bootstrap; everything else is
-shared.
+The shared book logic lives in `src/shared/java` and is game-free and Java-8 compatible. Each
+Minecraft version family has a game-facing platform under `versions/platform-*` that supplies the
+canvas, screen, font loading, sounds, HUD hooks, command registration and bootstrap; everything
+else is shared. The root project builds 1.21.11 from `src/shared/java` and
+`versions/platform-12111/java`. Every other version is a standalone build in `versions/mc-<mc>/`
+that applies `gradle/version-project.gradle` and points at its platform through `platform_dir`.
+
+There are 21 platform folders because the game API changes between releases: Yarn versus Mojang
+mappings, immediate-mode GL versus MatrixStack versus PoseStack versus GuiGraphics, and different
+input callbacks. Legacy Fabric 1.9.4–1.12.2 uses Legacy Fabric API; 1.13.2 has no API mod and uses
+mixins for HUD, tick, key handling and saving. A few older platforms use small mixins for HUD or
+tick hooks. `docs/VERSIONS.md` has the full 48-version table.
 
 ```
 Vellum (ClientModInitializer)
@@ -54,8 +62,9 @@ pipeline.
 ## Rendering
 
 - Everything is 2D quads and glyph blits through the version's standard GUI pipeline
-  (`RenderPipelines.GUI_TEXTURED` on 1.21.11). No shaders, no custom pipelines, no framebuffers.
-  That keeps it compatible with Sodium/Iris-era render stacks.
+  (`RenderPipelines.GUI_TEXTURED` on 1.21.11; `GuiGraphics`, PoseStack/GuiComponent, MatrixStack
+  or immediate-mode GL helpers on older versions). No shaders, no custom pipelines, no
+  framebuffers. That keeps it compatible with Sodium/Iris-era render stacks.
 - The book is proportioned from the window: `bookH = clamp(0.88h, 210, 430)`, width 1.47×, pages
   split around a 1.4% gutter. Layout was tuned at 320×180 up to 1146×480 GUI units.
 - Depth comes from stacked translucent fills (shadow, gutter falloff made of ten strips, page top
@@ -115,14 +124,17 @@ nothing new marks nothing dirty, so the disk stays quiet while the player stands
   containment, the footer hint and hover guards, scrolling bounds, the classifier, the survival
   filter, the JSON codec, search and chapter counts, scan tracking, the store's write loop, flush
   ordering and interrupted-flush behaviour, and the production save path.
-- `./gradlew build` — compiles and remaps the single 1.21.11 jar against Mojang mappings. The jar
-  targets Java 21 and uses Fabric Loader 0.19.5 or newer and Fabric API 0.141.7+1.21.11.
+- `./gradlew build` — compiles and remaps the root 1.21.11 jar against Mojang mappings. It targets
+  Java 21 and uses Fabric Loader 0.19.5 or newer and Fabric API 0.141.7+1.21.11. The other 47
+  version builds run the same shared sources with their own platform (`./gradlew -p
+  versions/mc-<mc> build`), from Legacy Fabric 1.9.4 through Fabric 1.21.10.
 - `tools/Preview.java` — seven rendered states checked by eye: cover, spread, detail (recorded and
   not), search, a later chapter, and the 320x180 small window.
-- `tools/collect-dist.sh` requires exactly one jar and checks its metadata, entrypoint, class-file
-  Java level, assets and licences.
+- `tools/collect-dist.sh` verifies all 48 jars in `dist/` and writes `dist/manifest.json`,
+  including mod identity, exact Minecraft version, client entrypoint, class-file Java level,
+  loader floor, API dependency, assets, licences and mixin configuration where used.
 - The catalog hides technical and creative-only items (spawn eggs, barriers, command blocks,
   vaults, infested blocks), so 100% is reachable in survival.
-- Not verified: actual in-game rendering, keybind conflicts, sound levels in a real mix, and
-  behaviour against a live server. Those need a Minecraft account and a display, which this
-  environment does not have.
+- Not verified on any version: actual in-game rendering, input handling, mixin/event hooks at
+  runtime, keybind conflicts, sound levels in a real mix, and behaviour against a live server.
+  Those need a Minecraft account and a display, which this environment does not have.

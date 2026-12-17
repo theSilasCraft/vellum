@@ -1,0 +1,957 @@
+[
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.9.4",
+    "version_number": "1.0.0+1.9.4",
+    "version_type": "release",
+    "game_versions": [
+      "1.9.4"
+    ],
+    "loaders": [
+      "legacy-fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "9CJED7xi",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.9.4.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.10.2",
+    "version_number": "1.0.0+1.10.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.10.2"
+    ],
+    "loaders": [
+      "legacy-fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "9CJED7xi",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.10.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.11.2",
+    "version_number": "1.0.0+1.11.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.11.2"
+    ],
+    "loaders": [
+      "legacy-fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "9CJED7xi",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.11.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.12.2",
+    "version_number": "1.0.0+1.12.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.12.2"
+    ],
+    "loaders": [
+      "legacy-fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "9CJED7xi",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.12.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.13.2",
+    "version_number": "1.0.0+1.13.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.13.2"
+    ],
+    "loaders": [
+      "legacy-fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.13.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.14",
+    "version_number": "1.0.0+1.14",
+    "version_type": "release",
+    "game_versions": [
+      "1.14"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.14.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.14.1",
+    "version_number": "1.0.0+1.14.1",
+    "version_type": "release",
+    "game_versions": [
+      "1.14.1"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.14.1.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.14.2",
+    "version_number": "1.0.0+1.14.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.14.2"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.14.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.14.3",
+    "version_number": "1.0.0+1.14.3",
+    "version_type": "release",
+    "game_versions": [
+      "1.14.3"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.14.3.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.14.4",
+    "version_number": "1.0.0+1.14.4",
+    "version_type": "release",
+    "game_versions": [
+      "1.14.4"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.14.4.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.15",
+    "version_number": "1.0.0+1.15",
+    "version_type": "release",
+    "game_versions": [
+      "1.15"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.15.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.15.1",
+    "version_number": "1.0.0+1.15.1",
+    "version_type": "release",
+    "game_versions": [
+      "1.15.1"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.15.1.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.15.2",
+    "version_number": "1.0.0+1.15.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.15.2"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.15.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.16",
+    "version_number": "1.0.0+1.16",
+    "version_type": "release",
+    "game_versions": [
+      "1.16"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.16.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.16.1",
+    "version_number": "1.0.0+1.16.1",
+    "version_type": "release",
+    "game_versions": [
+      "1.16.1"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.16.1.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.16.2",
+    "version_number": "1.0.0+1.16.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.16.2"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.16.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.16.3",
+    "version_number": "1.0.0+1.16.3",
+    "version_type": "release",
+    "game_versions": [
+      "1.16.3"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.16.3.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.16.4",
+    "version_number": "1.0.0+1.16.4",
+    "version_type": "release",
+    "game_versions": [
+      "1.16.4"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.16.4.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.16.5",
+    "version_number": "1.0.0+1.16.5",
+    "version_type": "release",
+    "game_versions": [
+      "1.16.5"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.16.5.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.17",
+    "version_number": "1.0.0+1.17",
+    "version_type": "release",
+    "game_versions": [
+      "1.17"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.17.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.17.1",
+    "version_number": "1.0.0+1.17.1",
+    "version_type": "release",
+    "game_versions": [
+      "1.17.1"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.17.1.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.18",
+    "version_number": "1.0.0+1.18",
+    "version_type": "release",
+    "game_versions": [
+      "1.18"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.18.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.18.1",
+    "version_number": "1.0.0+1.18.1",
+    "version_type": "release",
+    "game_versions": [
+      "1.18.1"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.18.1.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.18.2",
+    "version_number": "1.0.0+1.18.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.18.2"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.18.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.19",
+    "version_number": "1.0.0+1.19",
+    "version_type": "release",
+    "game_versions": [
+      "1.19"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.19.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.19.1",
+    "version_number": "1.0.0+1.19.1",
+    "version_type": "release",
+    "game_versions": [
+      "1.19.1"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.19.1.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.19.2",
+    "version_number": "1.0.0+1.19.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.19.2"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.19.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.19.3",
+    "version_number": "1.0.0+1.19.3",
+    "version_type": "release",
+    "game_versions": [
+      "1.19.3"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.19.3.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.19.4",
+    "version_number": "1.0.0+1.19.4",
+    "version_type": "release",
+    "game_versions": [
+      "1.19.4"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.19.4.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.20",
+    "version_number": "1.0.0+1.20",
+    "version_type": "release",
+    "game_versions": [
+      "1.20"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.20.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.20.1",
+    "version_number": "1.0.0+1.20.1",
+    "version_type": "release",
+    "game_versions": [
+      "1.20.1"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.20.1.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.20.2",
+    "version_number": "1.0.0+1.20.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.20.2"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.20.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.20.3",
+    "version_number": "1.0.0+1.20.3",
+    "version_type": "release",
+    "game_versions": [
+      "1.20.3"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.20.3.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.20.4",
+    "version_number": "1.0.0+1.20.4",
+    "version_type": "release",
+    "game_versions": [
+      "1.20.4"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.20.4.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.20.5",
+    "version_number": "1.0.0+1.20.5",
+    "version_type": "release",
+    "game_versions": [
+      "1.20.5"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.20.5.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.20.6",
+    "version_number": "1.0.0+1.20.6",
+    "version_type": "release",
+    "game_versions": [
+      "1.20.6"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.20.6.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21",
+    "version_number": "1.0.0+1.21",
+    "version_type": "release",
+    "game_versions": [
+      "1.21"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.1",
+    "version_number": "1.0.0+1.21.1",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.1"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.1.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.2",
+    "version_number": "1.0.0+1.21.2",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.2"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.2.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.3",
+    "version_number": "1.0.0+1.21.3",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.3"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.3.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.4",
+    "version_number": "1.0.0+1.21.4",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.4"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.4.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.5",
+    "version_number": "1.0.0+1.21.5",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.5"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.5.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.6",
+    "version_number": "1.0.0+1.21.6",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.6"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.6.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.7",
+    "version_number": "1.0.0+1.21.7",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.7"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.7.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.8",
+    "version_number": "1.0.0+1.21.8",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.8"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.8.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.9",
+    "version_number": "1.0.0+1.21.9",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.9"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.9.jar"
+  },
+  {
+    "name": "Vellum 1.0.0 for Minecraft 1.21.10",
+    "version_number": "1.0.0+1.21.10",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.10"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0+1.21.10.jar"
+  },
+  {
+    "name": "Vellum 1.0.0",
+    "version_number": "1.0.0",
+    "version_type": "release",
+    "game_versions": [
+      "1.21.11"
+    ],
+    "loaders": [
+      "fabric"
+    ],
+    "environment": "client_only",
+    "dependencies": [
+      {
+        "project_id": "P7dR8mSH",
+        "dependency_type": "required"
+      }
+    ],
+    "changelog_file": "changelog.md",
+    "jar": "../dist/vellum-1.0.0.jar"
+  }
+]

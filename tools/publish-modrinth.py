@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create, fill and submit the Vellum listing on Modrinth.
+"""Create, fill, update and submit the Vellum listing on Modrinth.
 
 Usage:
   python3 tools/publish-modrinth.py --dry-run
@@ -16,6 +16,7 @@ import json
 import os
 import struct
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -27,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LISTING = ROOT / "modrinth"
 API = "https://api.modrinth.com/v2"
 API_V3 = "https://api.modrinth.com/v3"
-USER_AGENT = "Vellum-Modrinth-Publisher/1.0 (local release tool)"
+USER_AGENT = "Vellum-Modrinth-Publisher/1.1 (local release tool)"
 MAX_ICON = 256 * 1024
 MAX_GALLERY_IMAGE = 5 * 1024 * 1024
 REQUIRED_SCOPES = (
@@ -38,6 +39,11 @@ REQUIRED_SCOPES = (
     "VERSION_READ",
     "VERSION_WRITE",
 )
+FABRIC_API = "P7dR8mSH"
+LEGACY_FABRIC_API = "9CJED7xi"
+LEGACY_LOADER_MCS = {"1.9.4", "1.10.2", "1.11.2", "1.12.2", "1.13.2"}
+LEGACY_API_OFF_MCS = {"1.13.2"}
+EXPECTED_VERSIONS = 48
 
 
 class PublishError(Exception):
@@ -59,18 +65,26 @@ def png_size(blob: bytes) -> tuple[int, int]:
     return struct.unpack(">II", blob[16:24])
 
 
+def mc_key(version: str):
+    return tuple(int(part) for part in version.split("."))
+
+
 def load_package():
     project = load_json(LISTING / "project.json")
-    version = load_json(LISTING / "version.json")
+    versions = load_json(LISTING / "versions.json")
     gallery = load_json(LISTING / "gallery.json")
+    manifest = load_json(ROOT / "dist" / "manifest.json")
     body = read_text(LISTING / project["body_file"])
-    changelog = read_text(LISTING / version["changelog_file"])
     icon = LISTING / "icon.png"
-    jar = (LISTING / version["jar"]).resolve()
-    return project, version, gallery, body, changelog, icon, jar
+    prepared = []
+    for version in versions:
+        changelog = read_text(LISTING / version["changelog_file"])
+        jar = (LISTING / version["jar"]).resolve()
+        prepared.append((version, changelog, jar))
+    return project, prepared, gallery, body, manifest, icon
 
 
-def validate_package(project, version, gallery, body, changelog, icon, jar):
+def validate_package(project, prepared, gallery, body, manifest, icon):
     problems = []
     if not (3 <= len(project["title"]) <= 64):
         problems.append("title must be 3-64 characters")
@@ -80,8 +94,6 @@ def validate_package(project, version, gallery, body, changelog, icon, jar):
         problems.append("description must be 3-255 characters")
     if not body or len(body) > 65536:
         problems.append("body.md must exist and be at most 65536 characters")
-    if not changelog or len(changelog) > 65536:
-        problems.append("changelog.md must exist and be at most 65536 characters")
 
     if not icon.is_file():
         problems.append(f"missing icon {icon}")
@@ -96,31 +108,90 @@ def validate_package(project, version, gallery, body, changelog, icon, jar):
         except PublishError as exc:
             problems.append(str(exc))
 
-    if not jar.is_file():
-        problems.append(f"missing jar {jar}")
-    else:
+    if len(prepared) != EXPECTED_VERSIONS:
+        problems.append(f"versions.json must list {EXPECTED_VERSIONS} versions, found {len(prepared)}")
+    manifest_mcs = sorted((row["minecraft"] for row in manifest), key=mc_key)
+    if len(manifest_mcs) != EXPECTED_VERSIONS:
+        problems.append(f"dist/manifest.json must list {EXPECTED_VERSIONS} versions, found {len(manifest_mcs)}")
+    seen_numbers = set()
+    seen_mcs = set()
+    for version, changelog, jar in prepared:
+        label = version.get("version_number", "?")
+        if not changelog or len(changelog) > 65536:
+            problems.append(f"{label}: changelog must exist and be at most 65536 characters")
+        game_versions = version.get("game_versions")
+        loaders = version.get("loaders")
+        if not isinstance(game_versions, list) or len(game_versions) != 1:
+            problems.append(f"{label}: game_versions must contain exactly one Minecraft version")
+            continue
+        mc = str(game_versions[0])
+        if mc in seen_mcs:
+            problems.append(f"duplicate Minecraft version {mc}")
+        seen_mcs.add(mc)
+        if label in seen_numbers:
+            problems.append(f"duplicate version_number {label}")
+        seen_numbers.add(label)
+        if version.get("version_type") != "release":
+            problems.append(f"{label}: version_type must be release")
+        if version.get("environment", "client_only") != "client_only":
+            problems.append(f"{label}: environment must be client_only")
+        legacy = mc in LEGACY_LOADER_MCS
+        expected_loader = "legacy-fabric" if legacy else "fabric"
+        if loaders != [expected_loader]:
+            problems.append(f"{label}: loaders must be [{expected_loader!r}] for Minecraft {mc}")
+        expected_dep = None if mc in LEGACY_API_OFF_MCS else (LEGACY_FABRIC_API if legacy else FABRIC_API)
+        deps = version.get("dependencies", [])
+        dep_ids = [dep.get("project_id") for dep in deps]
+        if expected_dep is None:
+            if dep_ids:
+                problems.append(f"{label}: Minecraft {mc} must not declare an API dependency")
+        elif deps != [{"project_id": expected_dep, "dependency_type": "required"}]:
+            problems.append(f"{label}: dependency must be {expected_dep} (required)")
+
+        expected_number = "1.0.0" if mc == "1.21.11" else f"1.0.0+{mc}"
+        if label != expected_number:
+            problems.append(f"{label}: version_number should be {expected_number!r} for Minecraft {mc}")
+        if not version.get("name") or len(version["name"]) > 64:
+            problems.append(f"{label}: name must be 1-64 characters")
+
+        if not jar.is_file():
+            problems.append(f"{label}: missing jar {jar}")
+            continue
         try:
             with zipfile.ZipFile(jar) as archive:
+                names = archive.namelist()
                 meta = json.loads(archive.read("fabric.mod.json").decode("utf-8"))
             if meta.get("id") != "vellum":
-                problems.append(f"jar mod id is {meta.get('id')!r}, expected 'vellum'")
-            if meta.get("version") != version["version_number"]:
-                problems.append(
-                    f"jar version {meta.get('version')!r} != version.json {version['version_number']!r}"
-                )
+                problems.append(f"{jar.name}: mod id is {meta.get('id')!r}, expected 'vellum'")
+            if meta.get("version") != label:
+                problems.append(f"{jar.name}: jar version {meta.get('version')!r} != {label!r}")
             if meta.get("environment") != "client":
-                problems.append(f"jar environment is {meta.get('environment')!r}, expected 'client'")
+                problems.append(f"{jar.name}: environment is {meta.get('environment')!r}, expected 'client'")
+            if "dev.vellum.Vellum" not in meta.get("entrypoints", {}).get("client", []):
+                problems.append(f"{jar.name}: client entrypoint dev.vellum.Vellum missing")
             depends = meta.get("depends", {})
-            if depends.get("minecraft") != "~1.21.11":
-                problems.append(f"jar minecraft range is {depends.get('minecraft')!r}, expected '~1.21.11'")
-            if "fabric-api" not in depends:
-                problems.append("jar does not depend on fabric-api")
-            if version["game_versions"] != ["1.21.11"]:
-                problems.append("version.json should list only Minecraft 1.21.11")
-            if version["loaders"] != ["fabric"]:
-                problems.append("version.json should list only the fabric loader")
+            mc_dep = depends.get("minecraft")
+            if mc_dep not in (mc, "~" + mc):
+                problems.append(f"{jar.name}: minecraft dependency {mc_dep!r} does not match {mc!r}")
+            if "java" not in depends or "fabricloader" not in depends:
+                problems.append(f"{jar.name}: missing java or fabricloader dependency")
+            for api in ("fabric-api", "legacy-fabric-api"):
+                want = (api == "legacy-fabric-api" and expected_dep == LEGACY_FABRIC_API) or (
+                    api == "fabric-api" and expected_dep == FABRIC_API
+                )
+                if want != (api in depends):
+                    problems.append(f"{jar.name}: {api} dependency {'missing' if want else 'unexpected'}")
+            if "dev/vellum/Vellum.class" not in names:
+                problems.append(f"{jar.name}: entrypoint class missing")
+            if sum(1 for name in names if name.startswith("assets/vellum/")) < 30:
+                problems.append(f"{jar.name}: assets missing")
+            if sum(1 for name in names if "LICENSE" in name) < 2:
+                problems.append(f"{jar.name}: licences missing")
         except (KeyError, ValueError, zipfile.BadZipFile) as exc:
-            problems.append(f"cannot verify jar metadata: {exc}")
+            problems.append(f"cannot verify jar {jar.name}: {exc}")
+
+    if sorted(seen_mcs, key=mc_key) != manifest_mcs:
+        problems.append("versions.json and dist/manifest.json do not list the same Minecraft versions")
 
     if not (1 <= len(gallery) <= 64):
         problems.append("gallery.json must have 1-64 images")
@@ -138,33 +209,45 @@ def validate_package(project, version, gallery, body, changelog, icon, jar):
             problems.append(f"gallery caption for {image.name} is too long")
     if featured > 1:
         problems.append("only one gallery image can be featured")
-
-    if not version.get("dependencies"):
-        problems.append("version.json has no Fabric API dependency")
     if problems:
         raise PublishError("; ".join(problems))
 
 
 def call(method: str, url: str, token: str | None = None, *, body: bytes | None = None,
-         headers: dict[str, str] | None = None, allow: tuple[int, ...] = (200, 204)):
-    request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
-    if token:
-        request_headers["Authorization"] = f"Bearer {token}"
-    if headers:
-        request_headers.update(headers)
-    request = urllib.request.Request(url, data=body, headers=request_headers, method=method)
-    try:
-        with urllib.request.urlopen(request, timeout=180) as response:
-            status = response.status
-            raw = response.read()
-    except urllib.error.HTTPError as exc:
-        status = exc.code
-        raw = exc.read()
-    if status not in allow:
+         headers: dict[str, str] | None = None, allow: tuple[int, ...] = (200, 204),
+         retries: int = 3):
+    for attempt in range(retries):
+        request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+        if token:
+            request_headers["Authorization"] = f"Bearer {token}"
+        if headers:
+            request_headers.update(headers)
+        request = urllib.request.Request(url, data=body, headers=request_headers, method=method)
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                status = response.status
+                raw = response.read()
+                response_headers = response.headers
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+            raw = exc.read()
+            response_headers = exc.headers
+        if status in allow:
+            data = json.loads(raw) if raw else None
+            return status, data, raw
+        if status == 429 and attempt < retries - 1:
+            delay = 5.0
+            retry_after = response_headers.get("Retry-After") if response_headers else None
+            if retry_after:
+                try:
+                    delay = min(30.0, max(1.0, float(retry_after)))
+                except ValueError:
+                    pass
+            time.sleep(delay)
+            continue
         detail = raw.decode("utf-8", "replace")[:1200]
         raise PublishError(f"{method} {url.split('?', 1)[0]} failed with HTTP {status}: {detail}")
-    data = json.loads(raw) if raw else None
-    return status, data, raw
+    raise PublishError(f"{method} {url.split('?', 1)[0]} failed after retries")
 
 
 def multipart(fields: list[dict]) -> tuple[bytes, str]:
@@ -235,11 +318,22 @@ def create_project(token: str, project, body: str, icon_bytes: bytes):
     return created
 
 
-def upload_version(token: str, project_id: str, version, changelog: str, jar_path: Path):
+def update_project_details(token: str, project_id: str, project, body: str):
+    payload = {
+        "description": project["description"],
+        "body": body,
+    }
+    call("PATCH", f"{API}/project/{project_id}", token=token,
+         body=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+         headers={"Content-Type": "application/json"}, allow=(200, 204))
+
+
+def list_versions(token: str, project_id: str):
     _, existing, _ = call("GET", f"{API}/project/{project_id}/version", token=token, allow=(200,))
-    for item in existing or []:
-        if item.get("version_number") == version["version_number"]:
-            return item, False
+    return existing or []
+
+
+def upload_version(token: str, project_id: str, version, changelog: str, jar_path: Path):
     payload = {
         "project_id": project_id,
         "name": version["name"],
@@ -272,7 +366,7 @@ def upload_version(token: str, project_id: str, version, changelog: str, jar_pat
     ])
     _, created, _ = call("POST", f"{API}/version", token=token, body=body_bytes,
                          headers={"Content-Type": content_type}, allow=(200,))
-    return created, True
+    return created
 
 
 def upload_gallery(token: str, project_id: str, gallery):
@@ -307,30 +401,62 @@ def submit_for_review(token: str, project_id: str):
     return state, True
 
 
+def verify_live_versions(token: str, project_id: str, prepared):
+    live = list_versions(token, project_id)
+    by_number = {item.get("version_number"): item for item in live}
+    problems = []
+    for version, _, _ in prepared:
+        number = version["version_number"]
+        item = by_number.get(number)
+        if not item:
+            problems.append(f"missing live version {number}")
+            continue
+        mc = version["game_versions"][0]
+        if item.get("game_versions") != [mc]:
+            problems.append(f"{number}: live game_versions {item.get('game_versions')} != [{mc!r}]")
+        if item.get("loaders") != version["loaders"]:
+            problems.append(f"{number}: live loaders {item.get('loaders')} != {version['loaders']}")
+        dep_ids = sorted(dep.get("project_id") for dep in item.get("dependencies", []))
+        want_ids = sorted(dep["project_id"] for dep in version["dependencies"])
+        if dep_ids != want_ids:
+            problems.append(f"{number}: live dependencies {dep_ids} != {want_ids}")
+        if not item.get("files"):
+            problems.append(f"{number}: live version has no file")
+    if problems:
+        raise PublishError("; ".join(problems))
+    return len(live)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Publish the Vellum listing to Modrinth.")
     parser.add_argument("--dry-run", action="store_true", help="validate and print the package only")
     parser.add_argument("--token-file", help="file that contains the Modrinth token")
     args = parser.parse_args()
 
-    project, version, gallery, body, changelog, icon, jar = load_package()
-    validate_package(project, version, gallery, body, changelog, icon, jar)
+    project, prepared, gallery, body, manifest, icon = load_package()
+    validate_package(project, prepared, gallery, body, manifest, icon)
     icon_bytes = icon.read_bytes()
     width, height = png_size(icon_bytes)
 
+    legacy_count = sum(1 for v, _, _ in prepared if v["loaders"] == ["legacy-fabric"])
+    fabric_count = len(prepared) - legacy_count
+    total_bytes = sum(jar.stat().st_size for _, _, jar in prepared)
+    mcs = sorted((v["game_versions"][0] for v, _, _ in prepared), key=mc_key)
+
     print(f"Project: {project['title']} (slug: {project['slug']})")
-    print(f"Summary: {len(project['description'])} chars; body: {len(body)} chars; changelog: {len(changelog)} chars")
+    print(f"Summary: {len(project['description'])} chars; body: {len(body)} chars")
     print(f"Categories: {', '.join(project['categories'])}; licence: {project['license_id']}; "
           f"client={project['client_side']}, server={project['server_side']}")
     print(f"Icon: {width}x{height}, {len(icon_bytes)} bytes")
-    print(f"Version: {version['version_number']} ({version['version_type']}), "
-          f"minecraft={', '.join(version['game_versions'])}, loaders={', '.join(version['loaders'])}, "
-          f"environment={version.get('environment')}")
-    print(f"Jar: {jar.name}, {jar.stat().st_size} bytes")
-    print(f"Dependencies: {', '.join(dep['project_id'] + ' (' + dep['dependency_type'] + ')' for dep in version['dependencies'])}")
-    featured = next((item for item in gallery if item.get("featured")), gallery[0])
-    print(f"Gallery: {len(gallery)} images, featured={featured['title']!r}")
+    print(f"Versions: {len(prepared)} ({fabric_count} Fabric, {legacy_count} Legacy Fabric), "
+          f"Minecraft {mcs[0]}-{mcs[-1]}, {total_bytes} bytes of jars")
+    print(f"Gallery: {len(gallery)} images")
     if args.dry_run:
+        for version, changelog, jar in prepared:
+            print(f"  {version['version_number']:<14} mc={version['game_versions'][0]:<8} "
+                  f"loader={version['loaders'][0]:<13} deps="
+                  f"{','.join(dep['project_id'] for dep in version['dependencies']) or 'none'} "
+                  f"jar={jar.name}")
         print("Dry run OK. No network request was made.")
         return 0
 
@@ -343,6 +469,8 @@ def main() -> int:
             )
         project_id = existing["id"]
         print(f"Using existing project {project_id}")
+        update_project_details(token, project_id, project, body)
+        print("Updated project description and page text")
     else:
         try:
             created = create_project(token, project, body, icon_bytes)
@@ -357,17 +485,30 @@ def main() -> int:
         project_id = created["id"]
         print(f"Created draft project {project_id}")
 
-    uploaded_version, is_new = upload_version(token, project_id, version, changelog, jar)
-    print(f"{'Uploaded' if is_new else 'Already present:'} version {uploaded_version.get('version_number')} "
-          f"({uploaded_version.get('id')})")
+    existing_versions = {item.get("version_number") for item in list_versions(token, project_id)}
+    uploaded = 0
+    present = 0
+    for version, changelog, jar in prepared:
+        number = version["version_number"]
+        if number in existing_versions:
+            present += 1
+            print(f"Already present: {number}")
+            continue
+        created = upload_version(token, project_id, version, changelog, jar)
+        uploaded += 1
+        existing_versions.add(number)
+        print(f"Uploaded: {number} ({created.get('id')})")
 
     uploaded_images = upload_gallery(token, project_id, gallery)
+    print(f"Versions: {uploaded} uploaded, {present} already present")
     print(f"Gallery: uploaded {uploaded_images} new image(s)")
 
     state, submitted = submit_for_review(token, project_id)
     action = "Submitted for review" if submitted else "Already submitted or reviewed"
     print(f"{action}: status={state.get('status')}, in_review={state.get('in_review')}, "
           f"requested_status={state.get('requested_status')}")
+    live_count = verify_live_versions(token, project_id, prepared)
+    print(f"Verified {live_count} live versions on the project")
     print(f"Project page: https://modrinth.com/mod/{project['slug']}")
     print("Modrinth review decides when the project becomes public.")
     return 0

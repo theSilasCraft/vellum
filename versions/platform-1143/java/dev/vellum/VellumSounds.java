@@ -1,0 +1,50 @@
+package dev.vellum;
+
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.registry.Registry;
+
+/** Registered UI sounds. Files live in {@code assets/vellum/sounds}, catalogued by sounds.json. */
+public final class VellumSounds {
+
+    public static SoundEvent PAGE_TURN;
+    public static SoundEvent BOOK_OPEN;
+    public static SoundEvent BOOK_CLOSE;
+    public static SoundEvent DISCOVER;
+    public static SoundEvent SEAL;
+    public static SoundEvent HOVER;
+    public static SoundEvent CLICK;
+    public static SoundEvent BOOKMARK;
+
+    private VellumSounds() {
+    }
+
+    public static void register() {
+        PAGE_TURN = register("page_turn");
+        BOOK_OPEN = register("book_open");
+        BOOK_CLOSE = register("book_close");
+        DISCOVER = register("discover");
+        SEAL = register("seal");
+        HOVER = register("hover");
+        CLICK = register("click");
+        BOOKMARK = register("bookmark");
+    }
+
+    private static SoundEvent register(String name) {
+        Identifier id = Vellum.id(name);
+        return Registry.register(Registry.SOUND_EVENT, id, new SoundEvent(id));
+    }
+
+    public static void play(SoundEvent event, float pitch, float volume) {
+        if (event == null || !VellumConfig.get().soundEnabled) {
+            return;
+        }
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client == null || client.getSoundManager() == null) {
+            return;
+        }
+        client.getSoundManager().play(PositionedSoundInstance.master(event, pitch, volume));
+    }
+}
