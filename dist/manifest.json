@@ -1,0 +1,9 @@
+[
+  {
+    "jar": "vellum-1.0.0.jar",
+    "version": "1.0.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabricloader": ">=0.19.5"
+  }
+]

@@ -1,0 +1,53 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.20.2'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+sourceSets {
+    main {
+        java { srcDirs = ['src/shared/java', 'versions/platform-12111/java'] }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    testImplementation "org.junit.jupiter:junit-jupiter:5.11.3"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = "UTF-8"
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+processResources {
+    def props = [version: project.mod_version, minecraft_version: project.minecraft_version, minecraft_range: "~${project.minecraft_version}", loader_version: project.loader_version, java_version: 21]
+    inputs.properties props
+    filesMatching("fabric.mod.json") { expand props }
+}
+
+test {
+    useJUnitPlatform()
+    testLogging { events "passed", "failed", "skipped" }
+}
+
+def licenceName = "${project.archives_base_name}"
+
+jar {
+    from("LICENSE") { rename { "${it}_${licenceName}" } }
+    from("LICENSE_OFL.txt")
+}

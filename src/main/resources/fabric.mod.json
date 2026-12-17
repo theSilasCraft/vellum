@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "vellum",
+  "version": "${version}",
+  "name": "Vellum",
+  "description": "A collector's field guide. Every item you ever pick up is written into a parchment ledger, sorted into ten chapters, and kept forever.",
+  "authors": ["Vellum"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.vellum.Vellum"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_range}",
+    "java": ">=${java_version}"
+  }
+}

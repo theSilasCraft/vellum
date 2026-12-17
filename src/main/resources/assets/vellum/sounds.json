@@ -1,0 +1,26 @@
+{
+  "page_turn": {
+    "sounds": [{"name": "vellum:page_turn", "stream": false}]
+  },
+  "book_open": {
+    "sounds": [{"name": "vellum:book_open", "stream": false}]
+  },
+  "book_close": {
+    "sounds": [{"name": "vellum:book_close", "stream": false}]
+  },
+  "discover": {
+    "sounds": [{"name": "vellum:discover", "stream": false}]
+  },
+  "seal": {
+    "sounds": [{"name": "vellum:seal", "stream": false}]
+  },
+  "hover": {
+    "sounds": [{"name": "vellum:hover", "stream": false}]
+  },
+  "click": {
+    "sounds": [{"name": "vellum:click", "stream": false}]
+  },
+  "bookmark": {
+    "sounds": [{"name": "vellum:bookmark", "stream": false}]
+  }
+}

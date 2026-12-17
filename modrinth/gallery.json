@@ -1,0 +1,51 @@
+[
+  {
+    "file": "../docs/PREVIEWS/01-cover.png",
+    "title": "The cover",
+    "description": "A leather-bound field guide with gilt tooling, a wax seal and a silk bookmark.",
+    "featured": true,
+    "ordering": 0
+  },
+  {
+    "file": "../docs/PREVIEWS/02-spread.png",
+    "title": "The open ledger",
+    "description": "Ten chapters on parchment. Each entry is an item you have held; progress fills in as you play.",
+    "featured": false,
+    "ordering": 1
+  },
+  {
+    "file": "../docs/PREVIEWS/03-detail.png",
+    "title": "Item detail",
+    "description": "Rarity, chapter, date first held and sighting count for each recorded item.",
+    "featured": false,
+    "ordering": 2
+  },
+  {
+    "file": "../docs/PREVIEWS/04-detail-unrecorded.png",
+    "title": "Undiscovered entries",
+    "description": "Unrecorded items stay as grey placeholders until they enter your inventory.",
+    "featured": false,
+    "ordering": 3
+  },
+  {
+    "file": "../docs/PREVIEWS/05-search.png",
+    "title": "Search",
+    "description": "Search the ledger by name across all ten chapters.",
+    "featured": false,
+    "ordering": 4
+  },
+  {
+    "file": "../docs/PREVIEWS/06-chapter-arcana.png",
+    "title": "Arcana chapter",
+    "description": "Chapter progress, item grid and bookmark ribbon.",
+    "featured": false,
+    "ordering": 5
+  },
+  {
+    "file": "../docs/PREVIEWS/07-small-window.png",
+    "title": "Small window",
+    "description": "The layout fits a 320x180 GUI area with all ten chapters reachable.",
+    "featured": false,
+    "ordering": 6
+  }
+]
